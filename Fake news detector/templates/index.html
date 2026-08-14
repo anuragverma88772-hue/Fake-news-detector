@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fake News Detector</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <header>
+
+            <div class="logo">
+                🛡️
+            </div>
+
+            <div>
+                <h1>Fake News Detector</h1>
+
+                <p>
+                    AI-powered news credibility analysis
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- Main Card -->
+
+        <main>
+
+            <section class="input-card">
+
+                <h2>Analyze News</h2>
+
+                <p class="subtitle">
+                    Enter a headline and article content
+                    to check its credibility.
+                </p>
+
+
+                <label>
+                    News Headline
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Enter news headline..."
+                >
+
+
+                <label>
+                    News Content
+                </label>
+
+                <textarea
+                    id="text"
+                    rows="9"
+                    placeholder="Paste the complete news article here..."
+                ></textarea>
+
+
+                <button
+                    id="checkBtn"
+                    onclick="checkNews()"
+                >
+                    🔍 Check News
+                </button>
+
+            </section>
+
+
+            <!-- Result -->
+
+            <section
+                class="result-card"
+                id="resultCard"
+            >
+
+                <div class="result-icon"
+                     id="resultIcon">
+                    🛡️
+                </div>
+
+                <h2 id="resultText">
+                    Waiting for analysis
+                </h2>
+
+                <p id="resultDescription">
+                    Enter news content and click
+                    "Check News".
+                </p>
+
+
+                <!-- Confidence -->
+
+                <div class="confidence-section">
+
+                    <div class="confidence-header">
+
+                        <span>
+                            Confidence
+                        </span>
+
+                        <span id="confidence">
+                            0%
+                        </span>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar"
+                            id="progressBar"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Risk -->
+
+                <div class="risk-box">
+
+                    <span>
+                        Risk Level
+                    </span>
+
+                    <strong id="risk">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <!-- Probability -->
+
+                <div class="probabilities">
+
+                    <div>
+                        <span>Fake</span>
+                        <strong id="fakeProbability">
+                            0%
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Real</span>
+                        <strong id="realProbability">
+                            0%
+                        </strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <footer>
+
+            <p>
+                Fake News Detection System •
+                Machine Learning Project
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+
+</html>
